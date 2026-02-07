@@ -1,0 +1,13 @@
+version: 0.1
+runson: linux
+autosplit: true
+concurrency: 1
+framework: playwright
+env:
+  LT_USERNAME: ${LT_USERNAME}
+  LT_ACCESS_KEY: ${LT_ACCESS_KEY}
+pre:
+  - npm ci
+  - npx playwright install --with-deps
+testSuites:
+  - npx playwright test
